@@ -1,0 +1,34 @@
+{
+  "name": "privsearch-router",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox/Zen MV3 extension that routes address-bar searches through rotating SearXNG instances or a private alternative engine.",
+  "license": "MIT",
+  "author": "PrivSearch Router contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-account/privsearch-router.git"
+  },
+  "keywords": [
+    "firefox-extension",
+    "searxng",
+    "privacy",
+    "search",
+    "mv3",
+    "zen-browser"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "lint": "web-ext lint --source-dir .",
+    "build": "web-ext build --config web-ext-config.mjs",
+    "start": "web-ext run --config web-ext-config.mjs --target firefox",
+    "start:zen": "web-ext run --config web-ext-config.mjs --firefox /usr/bin/zen-browser",
+    "package": "npm run test && npm run lint && npm run build"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  }
+}

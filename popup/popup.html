@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PrivSearch Router</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon-32.png" width="30" height="30" alt="">
+        <div class="brand-copy">
+          <h1>PrivSearch Router</h1>
+          <p>Private search, routed.</p>
+        </div>
+      </div>
+      <span class="save-dot" id="saveDot" title="Settings saved" aria-label="Settings saved"></span>
+    </header>
+
+    <div class="route-switch" role="group" aria-label="Routing mode">
+      <button type="button" class="route-option" data-mode="searxng" id="modeSearxng" aria-pressed="true">
+        SearXNG
+      </button>
+      <button type="button" class="route-option" data-mode="alternative" id="modeAlternative" aria-pressed="false">
+        Alternative
+      </button>
+    </div>
+
+    <section class="card" id="searxCard" aria-labelledby="searxTitle">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">Rotation pool</p>
+          <h2 id="searxTitle"><span id="instanceCount">0</span> instances</h2>
+        </div>
+        <button type="button" class="icon-button" id="openOptions" title="SearXNG settings" aria-label="Open SearXNG settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.61.75 1.02 1.4 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.97Z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt>Rotation</dt>
+          <dd id="rotationMode">Per search</dd>
+        </div>
+        <div>
+          <dt>Health</dt>
+          <dd id="healthSummary">Unchecked</dd>
+        </div>
+      </dl>
+
+      <p class="active-instance">
+        <span class="status-dot muted" id="activeDot" aria-hidden="true"></span>
+        <span class="active-host" id="activeInstance">No instance selected</span>
+      </p>
+      <p class="hint" id="routeHint">A random healthy instance is chosen for every search.</p>
+    </section>
+
+    <section class="card" id="altCard" aria-labelledby="altTitle">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">Alternative engine</p>
+          <h2 id="altTitle">Fallback</h2>
+        </div>
+        <span class="badge" id="altBadge">On failure</span>
+      </div>
+
+      <label class="field-label" for="engineSelect">Engine</label>
+      <div class="select-wrap">
+        <select id="engineSelect"></select>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </div>
+      <p class="hint" id="engineHint">Used only when every SearXNG instance fails.</p>
+    </section>
+
+    <footer class="popup-footer">
+      <button type="button" class="text-button" id="openOptionsLink">All settings</button>
+      <span class="version" id="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="../shared/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

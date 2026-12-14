@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PrivSearch Router — Settings</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="options-shell">
+    <header class="page-header">
+      <div class="brand-row">
+        <img class="brand-icon" src="../icons/icon-48.png" width="44" height="44" alt="">
+        <div>
+          <p class="eyebrow">Privacy routing</p>
+          <h1>PrivSearch Router</h1>
+          <p class="subtitle">Rotate SearXNG instances, then fall back to an independent engine.</p>
+        </div>
+      </div>
+      <span class="version" id="version">v1.0.0</span>
+    </header>
+
+    <div class="notice" id="permissionNotice" hidden>
+      <div class="notice-copy">
+        <strong>Health checks are limited.</strong>
+        <span id="permissionText">Grant host access to the configured instances to enable latency checks and redirect preflight.</span>
+      </div>
+      <button type="button" class="button secondary" id="grantAccess">Grant access</button>
+    </div>
+
+    <form id="settingsForm" novalidate>
+      <div class="grid">
+        <section class="panel span-2" aria-labelledby="instancesTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">SearXNG</p>
+              <h2 id="instancesTitle">Instance pool</h2>
+            </div>
+            <span class="pill" id="instanceCount">0 instances</span>
+          </div>
+          <p class="hint">One URL per line. HTTPS is required; HTTP is allowed only for localhost. A path such as <code>/searxng</code> is supported.</p>
+          <label class="sr-only" for="instances">SearXNG instance URLs</label>
+          <textarea id="instances" name="instances" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="https://searx.be"></textarea>
+          <p class="field-error" id="instanceErrors" hidden></p>
+          <div class="instance-footer">
+            <span class="hint">Public defaults are pre-filled. Remove the ones you do not trust.</span>
+            <span class="hint" id="instanceCounter">0 valid</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="rotationTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Selection</p>
+              <h2 id="rotationTitle">Rotation</h2>
+            </div>
+          </div>
+
+          <div class="choice-grid" role="radiogroup" aria-label="Rotation mode">
+            <label class="choice">
+              <input type="radio" name="rotationMode" value="per-search">
+              <span class="choice-body">
+                <span class="choice-title">Per search</span>
+                <span class="choice-copy">Random healthy instance.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="rotationMode" value="interval">
+              <span class="choice-body">
+                <span class="choice-title">Time interval</span>
+                <span class="choice-copy">Rotate on a timer.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="rotationMode" value="manual">
+              <span class="choice-body">
+                <span class="choice-title">Manual</span>
+                <span class="choice-copy">Pin a preferred instance.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="field" id="intervalRow" hidden>
+            <label for="rotationInterval">Rotate every</label>
+            <div class="input-suffix">
+              <input type="number" id="rotationInterval" name="rotationInterval" min="1" max="1440" step="1" inputmode="numeric">
+              <span>minutes</span>
+            </div>
+          </div>
+
+          <div class="field" id="manualRow" hidden>
+            <label for="manualInstance">Preferred instance</label>
+            <div class="select-wrap">
+              <select id="manualInstance" name="manualInstance"></select>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+            <p class="hint">If it is down, the next healthy instance is used automatically.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="fallbackTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Safety net</p>
+              <h2 id="fallbackTitle">Alternative engine</h2>
+            </div>
+          </div>
+          <p class="hint">Used when every SearXNG instance fails, or when the popup is set to direct alternative mode.</p>
+          <label class="field-label" for="fallbackEngine">Engine</label>
+          <div class="select-wrap">
+            <select id="fallbackEngine" name="fallbackEngine"></select>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+          <div class="preview">
+            <span class="preview-label">Example</span>
+            <code id="enginePreview">https://duckduckgo.com/?q=privsearch%20example</code>
+          </div>
+        </section>
+
+        <section class="panel span-2" aria-labelledby="queryTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">SearXNG request</p>
+              <h2 id="queryTitle">Query parameters</h2>
+            </div>
+          </div>
+          <label class="field-label" for="extraParams">Extra URL parameters</label>
+          <input type="text" id="extraParams" name="extraParams" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="?language=auto&amp;safesearch=1">
+          <p class="hint">A leading <code>?</code> or <code>&amp;</code> is accepted. <code>q</code> is always set and encoded with <code>encodeURIComponent</code>; additional parameters are encoded too.</p>
+          <p class="field-error" id="extraError" hidden></p>
+          <div class="preview">
+            <span class="preview-label">Preview</span>
+            <code id="urlPreview">https://searx.be/search?q=privsearch%20example</code>
+          </div>
+        </section>
+
+        <section class="panel span-2" aria-labelledby="healthTitle">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Diagnostics</p>
+              <h2 id="healthTitle">Instance health</h2>
+            </div>
+            <button type="button" class="button secondary" id="testButton">Test instances now</button>
+          </div>
+          <p class="hint">Checks <code>/healthz</code> with a 3-second timeout. A <code>HEAD</code> request to the search endpoint is used as a fallback. Health data stays on this device.</p>
+          <ul class="health-list" id="healthList"></ul>
+        </section>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-buttons">
+          <button type="submit" class="button primary" id="saveButton">Save settings</button>
+          <button type="button" class="button ghost" id="resetButton">Reset defaults</button>
+        </div>
+        <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <footer class="page-footer">
+      <span>No account, no telemetry. Queries go directly from your browser to the engine you choose.</span>
+      <span class="footer-links">
+        <a href="../onboarding/consent.html?from=settings">Data &amp; privacy</a>
+        <span class="mono">v1.0.0</span>
+      </span>
+    </footer>
+  </main>
+
+  <script src="../shared/common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

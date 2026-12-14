@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PrivSearch Router — Data &amp; privacy</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="consent.css">
+</head>
+<body>
+  <main class="consent-shell">
+    <article class="consent-card">
+      <header class="consent-head">
+        <img class="brand-icon" src="../icons/icon-48.png" width="48" height="48" alt="">
+        <div>
+          <p class="eyebrow">PrivSearch Router</p>
+          <h1>Your searches leave this browser</h1>
+        </div>
+      </header>
+
+      <p class="lede">
+        PrivSearch Router replaces your address-bar search provider. When you
+        press Enter, the text you typed is sent to the SearXNG instance or
+        alternative engine you selected. That is the only way a search can work.
+      </p>
+
+      <div class="consent-note" id="builtInNote" hidden>
+        <strong>Firefox already collected this consent.</strong>
+        <span>
+          This version of Firefox shows a built-in data collection prompt when
+          the extension is installed. The information below explains what the
+          add-on transmits; you can keep it as a reference.
+        </span>
+      </div>
+
+      <dl class="data-grid">
+        <div>
+          <dt>What is sent</dt>
+          <dd>The search text you enter, plus any extra URL parameters you configure.</dd>
+        </div>
+        <div>
+          <dt>Who receives it</dt>
+          <dd>The SearXNG instances in your pool, or the alternative engine you choose. The developer operates no search server.</dd>
+        </div>
+        <div>
+          <dt>What else is visible</dt>
+          <dd>Like any web request, the destination can see your IP address, browser version and request time.</dd>
+        </div>
+        <div>
+          <dt>Stored on this device</dt>
+          <dd>Instance pool, rotation settings, consent state and health results. No history, analytics, accounts or advertising IDs.</dd>
+        </div>
+      </dl>
+
+      <ul class="consent-points">
+        <li>Health checks contact only the instances you configured. They send a fixed probe, never your searches.</li>
+        <li>Public SearXNG instances may log requests according to their own policies. Use an instance you trust, or run your own.</li>
+        <li>In alternative mode, queries go straight to the engine selected in settings.</li>
+      </ul>
+
+      <p class="impact" id="impact">
+        If you decline, the add-on cannot route searches. You can remove it and
+        keep using your previous search provider.
+      </p>
+
+      <div class="consent-actions">
+        <button type="button" class="button primary" id="acceptButton">Accept and continue</button>
+        <button type="button" class="button ghost" id="settingsButton" hidden>Open settings</button>
+        <button type="button" class="button ghost" id="withdrawButton" hidden>Withdraw consent</button>
+        <button type="button" class="button danger" id="removeButton">Remove extension</button>
+      </div>
+
+      <p class="consent-status" id="consentStatus" role="status" aria-live="polite"></p>
+
+      <footer class="consent-footer">
+        <span>Consent version <span id="consentVersion">1</span></span>
+        <span class="mono">v1.0.0</span>
+      </footer>
+    </article>
+  </main>
+
+  <script src="../shared/common.js"></script>
+  <script src="consent.js"></script>
+</body>
+</html>
