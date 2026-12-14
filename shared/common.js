@@ -1,5 +1,5 @@
 /*
- * PrivSearch Router - shared constants and helpers.
+ * SearXSwicht - shared constants and helpers.
  *
  * This file is loaded as a classic script by the background page, popup,
  * options page and redirect page. It has no top-level side effects so it can
@@ -11,9 +11,9 @@
   const VERSION = "1.0.0";
 
   const STORAGE_KEYS = Object.freeze({
-    settings: "privsearch.settings",
-    runtime: "privsearch.runtime",
-    consent: "privsearch.consent"
+    settings: "searxswicht.settings",
+    runtime: "searxswicht.runtime",
+    consent: "searxswicht.consent"
   });
 
   const CONSENT_VERSION = 1;
@@ -26,7 +26,7 @@
 
   const DEFAULT_INSTANCES = Object.freeze([
     "https://searx.be",
-    "https://priv.au",
+    "https://www.isci.si",
     "https://search.inetol.net",
     "https://searx.tiekoetter.com"
   ]);
@@ -518,7 +518,7 @@
 
       if (response.status === 404 || response.status === 405) {
         const head = await doFetch(
-          normalized.value + "/search?q=" + encodeURIComponent("privsearch health"),
+          normalized.value + "/search?q=" + encodeURIComponent("searxswicht health"),
           {
             method: "HEAD",
             cache: "no-store",
@@ -938,6 +938,6 @@
     persistHealth
   };
 
-  root.PrivSearch = api;
+  root.SearXSwicht = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

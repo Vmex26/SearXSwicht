@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to PrivSearch Router are documented here.
+All notable changes to SearXSwicht are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -9,7 +9,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Manifest V3 search-provider override with a locally intercepted
-  `https://privsearch.invalid/` sentinel.
+  `https://searxswicht.invalid/` sentinel.
 - Rotation across a configurable SearXNG pool: per search, interval or manual
   pin.
 - Health-aware candidate ordering using `/healthz` probes with a `HEAD`
@@ -30,4 +30,4 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Node test suite, `web-ext` lint/build configuration, GitHub Actions workflow
   and AMO packaging documentation.
 
-[1.0.0]: https://github.com/your-account/privsearch-router/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Vmex26/SearXSwicht/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
 "use strict";
 
-const PS = globalThis.PrivSearch;
+const PS = globalThis.SearXSwicht;
 const api = globalThis.browser || globalThis.chrome;
 
 const els = {
@@ -97,7 +97,7 @@ function removeExtension() {
   try {
     const result = api.management.uninstallSelf({
       showConfirmDialog: true,
-      dialogMessage: "PrivSearch Router cannot route searches without sending your query to the selected search engine."
+      dialogMessage: "SearXSwicht cannot route searches without sending your query to the selected search engine."
     });
     if (result && typeof result.catch === "function") {
       result.catch(() => {

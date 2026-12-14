@@ -1,7 +1,7 @@
 "use strict";
 
 (function () {
-  const PS = globalThis.PrivSearch;
+  const PS = globalThis.SearXSwicht;
   const params = new URLSearchParams(window.location.search);
   const query = (params.get("q") || "").trim();
 

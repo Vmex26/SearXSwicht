@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "PrivSearch Router",
+  "name": "SearXSwicht",
   "version": "1.0.0",
   "description": "Private meta-search: route address-bar queries through rotating SearXNG instances or a private alternative engine.",
   "icons": {
@@ -11,7 +11,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "PrivSearch Router",
+    "default_title": "SearXSwicht",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -37,7 +37,7 @@
     "webRequestBlocking"
   ],
   "host_permissions": [
-    "https://privsearch.invalid/*"
+    "https://searxswicht.invalid/*"
   ],
   "optional_permissions": [
     "https://*/*",
@@ -46,8 +46,8 @@
   ],
   "chrome_settings_overrides": {
     "search_provider": {
-      "name": "PrivSearch Router",
-      "search_url": "https://privsearch.invalid/?q={searchTerms}",
+      "name": "SearXSwicht",
+      "search_url": "https://searxswicht.invalid/?q={searchTerms}",
       "favicon_url": "icons/icon-32.png",
       "keyword": "priv",
       "is_default": true
@@ -69,7 +69,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "privsearch-router@local.dev",
+      "id": "searxswicht@vmex26.github.io",
       "strict_min_version": "109.0",
       "data_collection_permissions": {
         "required": ["searchTerms"]

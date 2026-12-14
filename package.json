@@ -1,13 +1,17 @@
 {
-  "name": "privsearch-router",
+  "name": "searxswicht",
   "version": "1.0.0",
   "private": true,
-  "description": "Firefox/Zen MV3 extension that routes address-bar searches through rotating SearXNG instances or a private alternative engine.",
-  "license": "MIT",
-  "author": "PrivSearch Router contributors",
+  "description": "Lightweight MV3 extension for Firefox-based browsers that routes address-bar searches through rotating SearXNG instances or a private alternative engine.",
+  "license": "GPL-3.0-only",
+  "author": "Vmex26",
+  "homepage": "https://github.com/Vmex26/SearXSwicht#readme",
+  "bugs": {
+    "url": "https://github.com/Vmex26/SearXSwicht/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-account/privsearch-router.git"
+    "url": "https://github.com/Vmex26/SearXSwicht.git"
   },
   "keywords": [
     "firefox-extension",

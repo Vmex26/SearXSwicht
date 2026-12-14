@@ -1,6 +1,6 @@
 "use strict";
 
-const PS = globalThis.PrivSearch;
+const PS = globalThis.SearXSwicht;
 const api = globalThis.browser || globalThis.chrome;
 
 const els = {
@@ -187,7 +187,7 @@ async function init() {
 }
 
 if (!PS) {
-  console.error("[PrivSearch Router] shared/common.js did not load.");
+  console.error("[SearXSwicht] shared/common.js did not load.");
 } else {
   void init();
 }

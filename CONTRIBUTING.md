@@ -1,4 +1,4 @@
-# Contributing to PrivSearch Router
+# Contributing to SearXSwicht
 
 Thanks for helping improve the extension. This project is intentionally small:
 vanilla HTML/CSS/JavaScript, no build step, no framework, no remote code.
@@ -14,8 +14,8 @@ vanilla HTML/CSS/JavaScript, no build step, no framework, no remote code.
 ## Development setup
 
 ```bash
-git clone https://github.com/your-account/privsearch-router.git
-cd privsearch-router
+git clone https://github.com/Vmex26/SearXSwicht.git
+cd SearXSwicht
 npm ci
 npm test
 npm run lint
@@ -69,7 +69,7 @@ npm run lint
 npm run build
 ```
 
-The build output is written to `dist/privsearch_router-<version>.zip`. Confirm
+The build output is written to `dist/searxswicht-<version>.zip`. Confirm
 that no tests, docs, `node_modules`, or packaging files are inside the archive.
 
 ## Commit messages

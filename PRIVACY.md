@@ -1,8 +1,8 @@
-# Privacy Policy — PrivSearch Router
+# Privacy Policy — SearXSwicht
 
 Last updated: 2026-12-13
 
-PrivSearch Router is a browser extension that replaces the address-bar search
+SearXSwicht is a browser extension that replaces the address-bar search
 provider with a router for SearXNG instances and independent search engines.
 This policy explains exactly what leaves your browser and what stays on your
 device.
@@ -13,7 +13,7 @@ telemetry. Everything else stays in local extension storage.
 
 ## 1. Who is responsible
 
-PrivSearch Router is an open-source project published by its contributors. The
+SearXSwicht is an open-source project published by its contributors. The
 extension has no backend service. The entity that receives a query is the
 SearXNG instance or alternative search engine configured in the extension, not
 the extension developer.
@@ -46,7 +46,7 @@ Once consent is recorded, the extension periodically requests `/healthz` from
 the instances in your pool (every 15 minutes while the browser is running) to
 avoid routing to a dead instance. If `/healthz` is unavailable, it may send a
 `HEAD` request to the search endpoint with the fixed probe text
-`privsearch health` — never one of your queries. These probes reveal your IP
+`searxswicht health` — never one of your queries. These probes reveal your IP
 address to the instance.
 
 When you grant optional host access, the redirect page may also send a short
@@ -95,7 +95,7 @@ freshness but may remain in storage until the next check.
   does not transmit your query until you accept again. You can also remove the
   extension at any time.
 - **Host access:** optional instance-origin permissions can be revoked in
-  `about:addons` → PrivSearch Router → Permissions.
+  `about:addons` → SearXSwicht → Permissions.
 
 Declining or withdrawing consent disables the extension's primary function.
 Search routing cannot work without sending the query to a search service.
@@ -106,8 +106,8 @@ Search routing cannot work without sending the query to a search service.
 | --- | --- |
 | `storage` | Save settings, consent and health results locally. |
 | `alarms` | Schedule health checks and interval rotation. |
-| `webRequest`, `webRequestBlocking` | Intercept the local `privsearch.invalid` sentinel and open the bundled redirect page. |
-| `https://privsearch.invalid/*` | Limit the blocking listener to the sentinel host. |
+| `webRequest`, `webRequestBlocking` | Intercept the local `searxswicht.invalid` sentinel and open the bundled redirect page. |
+| `https://searxswicht.invalid/*` | Limit the blocking listener to the sentinel host. |
 | Optional `https://*/*`, `http://localhost/*`, `http://127.0.0.1/*` | Request access only to the instance origins you configure, on a user gesture. |
 
 The sentinel host is reserved by RFC 2606 and is never contacted.
@@ -138,8 +138,5 @@ manifest declaration and consent flow will be updated before release.
 ## 10. Contact
 
 - Privacy questions: open an issue at
-  `https://github.com/your-account/privsearch-router/issues`
+  `https://github.com/Vmex26/SearXSwicht/issues`
 - Security reports: follow [SECURITY.md](SECURITY.md)
-
-Replace the placeholder repository URL with the final project URL before
-publishing to AMO.

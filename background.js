@@ -1,29 +1,29 @@
 /*
- * PrivSearch Router - background service script.
+ * SearXSwicht - background service script.
  *
  * Firefox does not allow chrome_settings_overrides.search_provider.search_url
  * to point at a moz-extension:// page. The search provider therefore points at
- * https://privsearch.invalid/ (a reserved, never-resolving TLD). The blocking
+ * https://searxswicht.invalid/ (a reserved, never-resolving TLD). The blocking
  * webRequest listener below intercepts only that host and forwards the query
  * to the bundled redirect page. The sentinel host is never contacted.
  */
 "use strict";
 
-const PS = globalThis.PrivSearch;
+const PS = globalThis.SearXSwicht;
 const api = globalThis.browser || globalThis.chrome;
 
 if (typeof self !== "undefined" && typeof self.addEventListener === "function") {
   self.addEventListener("unhandledrejection", (event) => {
-    console.error("[PrivSearch Router] Unhandled rejection.", event.reason);
+    console.error("[SearXSwicht] Unhandled rejection.", event.reason);
   });
   self.addEventListener("error", (event) => {
-    console.error("[PrivSearch Router] Uncaught error.", event.error || event.message);
+    console.error("[SearXSwicht] Uncaught error.", event.error || event.message);
   });
 }
 
-const SENTINEL_ORIGIN = "https://privsearch.invalid";
-const HEALTH_ALARM = "privsearch-health";
-const ROTATION_ALARM = "privsearch-rotation";
+const SENTINEL_ORIGIN = "https://searxswicht.invalid";
+const HEALTH_ALARM = "searxswicht-health";
+const ROTATION_ALARM = "searxswicht-rotation";
 const HEALTH_PERIOD_MINUTES = 15;
 
 let healthRun = null;
@@ -58,7 +58,7 @@ if (api && api.webRequest && api.webRequest.onBeforeRequest) {
 }
 
 function logError(context, error) {
-  console.error("[PrivSearch Router] " + context, error);
+  console.error("[SearXSwicht] " + context, error);
 }
 
 function sendToExtensionPages(message) {
@@ -182,7 +182,7 @@ async function openConsentIfNeeded() {
 
 async function bootstrap() {
   if (!PS) {
-    console.error("[PrivSearch Router] shared/common.js failed to load.");
+    console.error("[SearXSwicht] shared/common.js failed to load.");
     return;
   }
   if (bootstrapPromise) return bootstrapPromise;

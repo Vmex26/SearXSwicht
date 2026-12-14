@@ -5,7 +5,7 @@ Ready-to-paste text for the AMO listing. Keep it in sync with `README.md` and
 
 ## Name
 
-PrivSearch Router
+SearXSwicht
 
 ## Summary (max 250 characters)
 
@@ -24,11 +24,18 @@ Search Tools
 
 **Your address bar, routed privately.**
 
-PrivSearch Router turns Firefox and Zen searches into a private meta-search
-flow. Each query goes to a healthy SearXNG instance from your own pool, then
-falls back to an independent engine only when every instance fails.
+SearXSwicht turns searches in Firefox-based browsers (Firefox, Zen, LibreWolf
+and others) into a private meta-search flow. Each query goes to a healthy
+SearXNG instance from your own pool, then falls back to an independent engine
+only when every instance fails.
 
-**Why route?**
+**Why SearXSwicht?**
+
+Relying on a single public SearXNG instance centralizes your searches on one
+server, and a 502 or 429 error ruins your daily browsing. SearXSwicht is a
+lightweight local router that distributes queries across multiple instances,
+keeps SearXNG options in URL parameters instead of cookies, and lets you jump
+to DuckDuckGo, Brave, Startpage or another independent engine in one click.
 
 SearXNG is open-source metasearch: it queries other engines without building a
 profile around you. Spreading searches across several instances avoids relying
@@ -71,7 +78,7 @@ Read the full privacy policy: `<PRIVACY POLICY URL>`
 
 ## Privacy policy summary (for the AMO form)
 
-PrivSearch Router transmits the text you search for to the search service you
+SearXSwicht transmits the text you search for to the search service you
 configure. It stores settings, consent and health results locally. It does not
 collect analytics, telemetry, browsing history, bookmarks, cookies or
 advertising identifiers, and it has no backend service. Optional host
@@ -100,9 +107,7 @@ personal data.
 
 ## Support text
 
-- Homepage: `https://github.com/your-account/privsearch-router`
-- Support: `https://github.com/your-account/privsearch-router/issues`
-- Privacy: `https://github.com/your-account/privsearch-router/blob/main/PRIVACY.md`
-- Source: `https://github.com/your-account/privsearch-router`
-
-Replace `your-account` before publishing.
+- Homepage: `https://github.com/Vmex26/SearXSwicht`
+- Support: `https://github.com/Vmex26/SearXSwicht/issues`
+- Privacy: `https://github.com/Vmex26/SearXSwicht/blob/main/PRIVACY.md`
+- Source: `https://github.com/Vmex26/SearXSwicht`

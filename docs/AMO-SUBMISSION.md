@@ -1,6 +1,6 @@
 # AMO submission guide
 
-This checklist is for publishing PrivSearch Router on
+This checklist is for publishing SearXSwicht on
 [addons.mozilla.org](https://addons.mozilla.org/developers/).
 
 ## 1. Preflight
@@ -18,7 +18,7 @@ Expected:
 
 - all unit tests pass;
 - `web-ext lint` reports **0 errors** and **0 notices**;
-- `dist/privsearch_router-<version>.zip` contains only extension files
+- `dist/searxswicht-<version>.zip` contains only extension files
   (`manifest.json`, `background.js`, `shared/`, `popup/`, `options/`,
   `redirect/`, `onboarding/`, `icons/`).
 
@@ -41,7 +41,7 @@ Then rebuild.
 
 Use the copy in [STORE-LISTING.md](STORE-LISTING.md). You will need:
 
-- extension name: **PrivSearch Router**
+- extension name: **SearXSwicht**
 - summary (max 250 characters)
 - full description (Markdown supported)
 - category: **Search Tools**
@@ -52,10 +52,6 @@ Use the copy in [STORE-LISTING.md](STORE-LISTING.md). You will need:
   redirect page
 - icon: `icons/icon-128.png` (AMO also accepts the 256 px source)
 
-Replace the `your-account` placeholder in `package.json`, `PRIVACY.md`,
-`SECURITY.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `README.md` and this file with
-the real GitHub account before publishing.
-
 ## 3. Data collection declaration
 
 The manifest declares:
@@ -63,7 +59,7 @@ The manifest declares:
 ```json
 "browser_specific_settings": {
   "gecko": {
-    "id": "privsearch-router@local.dev",
+    "id": "searxswicht@vmex26.github.io",
     "strict_min_version": "109.0",
     "data_collection_permissions": {
       "required": ["searchTerms"]
@@ -96,13 +92,13 @@ cause review rejection.
 
 Paste these notes into the “Notes to reviewer” field:
 
-> PrivSearch Router is a search-provider replacement. It does not intercept or
+> SearXSwicht is a search-provider replacement. It does not intercept or
 > read searches going to another provider.
 >
 > Firefox does not allow `search_url` to use a `moz-extension://` URL, so the
-> manifest points the search provider at `https://privsearch.invalid/?q={searchTerms}`.
+> manifest points the search provider at `https://searxswicht.invalid/?q={searchTerms}`.
 > `.invalid` is reserved by RFC 2606 and never resolves. A blocking `webRequest`
-> listener with a `host_permissions` entry for `https://privsearch.invalid/*`
+> listener with a `host_permissions` entry for `https://searxswicht.invalid/*`
 > intercepts only that origin and redirects the main frame to the bundled
 > `redirect/redirect.html`. The sentinel is never contacted over the network.
 >
@@ -119,7 +115,7 @@ Paste these notes into the “Notes to reviewer” field:
 > Permissions:
 > - `storage`, `alarms`: local settings and periodic health checks.
 > - `webRequest` + `webRequestBlocking`: intercept the local sentinel only.
-> - `https://privsearch.invalid/*`: scope the listener to the sentinel.
+> - `https://searxswicht.invalid/*`: scope the listener to the sentinel.
 > - optional `https://*/*`, `http://localhost/*`, `http://127.0.0.1/*`: request
 >   only the exact instance origins the user configures, on a button click.
 >
@@ -142,7 +138,7 @@ Paste these notes into the “Notes to reviewer” field:
 
 1. Sign in at <https://addons.mozilla.org/developers/>.
 2. Choose **Submit a New Add-on**.
-3. Upload `dist/privsearch_router-<version>.zip`.
+3. Upload `dist/searxswicht-<version>.zip`.
 4. Choose **On this site** (listed) or **On your own** (self-distribution).
 5. Fill in the listing, privacy policy URL, data declaration and reviewer notes.
 6. Submit for review. New listings can take from hours to several days.

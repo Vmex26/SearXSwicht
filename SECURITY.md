@@ -12,7 +12,7 @@ Please do **not** open a public issue for a security problem.
 
 Send a private report through GitHub Security Advisories:
 
-`https://github.com/your-account/privsearch-router/security/advisories/new`
+`https://github.com/Vmex26/SearXSwicht/security/advisories/new`
 
 If advisories are unavailable, contact the maintainers listed in the repository
 profile. Include:
@@ -53,7 +53,7 @@ Examples of in-scope issues:
 
 ## Hardening notes
 
-- Only `https://privsearch.invalid/*` is intercepted; no other browsing traffic
+- Only `https://searxswicht.invalid/*` is intercepted; no other browsing traffic
   is read or modified.
 - Search terms are encoded with `encodeURIComponent`; extra parameters are
   parsed with `URLSearchParams` and re-encoded.

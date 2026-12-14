@@ -1,6 +1,6 @@
 "use strict";
 
-const PS = globalThis.PrivSearch;
+const PS = globalThis.SearXSwicht;
 const api = globalThis.browser || globalThis.chrome;
 
 const els = {
@@ -109,13 +109,13 @@ function updatePreview(parsed) {
     els.urlPreview.textContent = "Add a valid instance to preview the URL.";
   } else {
     try {
-      els.urlPreview.textContent = PS.buildSearxUrl(first, "privsearch example", extra);
+      els.urlPreview.textContent = PS.buildSearxUrl(first, "searxswicht example", extra);
     } catch (error) {
       els.urlPreview.textContent = String(error.message || error);
     }
   }
 
-  els.enginePreview.textContent = PS.buildEngineUrl(els.fallbackEngine.value, "privsearch example");
+  els.enginePreview.textContent = PS.buildEngineUrl(els.fallbackEngine.value, "searxswicht example");
 }
 
 function updateDerived() {
@@ -445,7 +445,7 @@ async function handleGrant() {
 
 async function handleReset() {
   if (testing) return;
-  if (!window.confirm("Reset all PrivSearch Router settings to their defaults?")) return;
+  if (!window.confirm("Reset all SearXSwicht settings to their defaults?")) return;
 
   try {
     settings = await PS.saveSettings(PS.defaultSettings());
@@ -545,7 +545,7 @@ async function init() {
 }
 
 if (!PS) {
-  console.error("[PrivSearch Router] shared/common.js did not load.");
+  console.error("[SearXSwicht] shared/common.js did not load.");
 } else {
   void init();
 }
